@@ -20,19 +20,18 @@
     </tbody>
 </table>
 
-<table class="table-fatura-header" style="margin-top: 8px;">
-    <thead>
-        <tr>
-            <th style="text-align: left">Mensalidade</th>
-            <th>Franquia de consumo</th>
-            <th style="text-align: right">Crédito aplicado</th>
-        </tr>
-    </thead>
+<table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11px;">
     <tbody>
         <tr>
-            <td><?php echo dinheiro($fatura->mensalidade); ?></td>
-            <td style="text-align: center;"><?php echo dinheiro($fatura->franquia); ?></td>
-            <td style="text-align: right;"><?php echo dinheiro($fatura->credito); ?></td>
+            <td style="padding: 2px 0;"><strong>Mensalidade</strong></td>
+            <td style="padding: 2px 0; text-align: right;"><?php echo dinheiro($fatura->mensalidade); ?></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="border-top: 1px dashed #000; height: 3px; padding: 0;"></td>
+        </tr>
+        <tr>
+            <td style="padding: 2px 0;"><strong>Franquia (Crédito)</strong></td>
+            <td style="padding: 2px 0; text-align: right;"><?php echo dinheiro($fatura->franquia); ?></td>
         </tr>
     </tbody>
 </table>
