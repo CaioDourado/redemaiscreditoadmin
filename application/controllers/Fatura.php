@@ -52,9 +52,10 @@ class Fatura extends ControllerAuth{
         $fatura = $this->fatura->retornar($id_fatura)->row();
         $cliente = $this->cliente->retornar($fatura->id_cliente_fk)->row();
         $fatura_itens = $this->fatura->retornar_itens($id_fatura)->result();
+        $fatura_itens_resumo = $this->fatura->retornar_itens_group($id_fatura)->result();
 
         $pdf = array();
-        $pdf['conteudo'] = $this->load->view('components/fatura_pdf',array('fatura'=>$fatura,'itens'=>$fatura_itens,'cliente'=>$cliente),true);
+        $pdf['conteudo'] = $this->load->view('components/fatura_pdf',array('fatura'=>$fatura,'itens'=>$fatura_itens,'itens_resumo'=>$fatura_itens_resumo,'cliente'=>$cliente),true);
         $pdf['titulo'] = 'Boleto - Rede Mais Credito';
         $pdf['senha'] = null;
         $this->load->view('components/pdf',$pdf);

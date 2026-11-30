@@ -22,6 +22,37 @@
 
 <!--h5 style="margin-top: 20px;font-family: Verdana,sans-serif;">Detalhamento de Fatura : <span style="font-weight: 100;"><?php echo $fatura->nome; ?></span></h5-->
 
+<h5 style="margin: 18px 0 6px; font-family: Verdana,sans-serif;">Resumo de consumo</h5>
+<table class="table-fatura">
+    <thead>
+        <tr>
+            <th style="padding-left: 0">Serviço</th>
+            <th style="text-align: right">Valor unitário(R$)</th>
+            <th style="text-align: right">Quantidade</th>
+            <th style="text-align: right">Total(R$)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php $qtd_resumo = 0; $total_resumo = 0; ?>
+        <?php foreach($itens_resumo as $item_resumo): ?>
+            <?php $qtd_resumo += (int)$item_resumo->qtd; ?>
+            <?php $total_resumo += (float)$item_resumo->total; ?>
+            <tr>
+                <td style="padding-left: 0"><?php echo htmlspecialchars((string)$item_resumo->nome, ENT_QUOTES, 'UTF-8'); ?></td>
+                <td class="text-right"><?php echo dinheiro($item_resumo->valor); ?></td>
+                <td class="text-right"><?php echo $item_resumo->qtd; ?></td>
+                <td class="text-right"><?php echo dinheiro($item_resumo->total); ?></td>
+            </tr>
+        <?php endforeach; ?>
+        <tr>
+            <td colspan="2" style="padding-left: 0;border-bottom: none;"><strong>Total de consultas</strong></td>
+            <td class="text-right" style="border-bottom: none;"><strong><?php echo $qtd_resumo; ?></strong></td>
+            <td class="text-right" style="border-bottom: none;"><strong><?php echo dinheiro($total_resumo); ?></strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<h5 style="margin: 18px 0 6px; font-family: Verdana,sans-serif;">Detalhamento dos lançamentos</h5>
 <table class="table-fatura">
     <thead>
         <tr>
@@ -43,7 +74,12 @@
             <tr>
                 <td style="padding-left: 0"><?php echo date('d/m/Y',strtotime($item->data)); ?></td>
                 <td><?php echo date('H:i:s',strtotime($item->data)); ?></td>
-                <td><?php echo $item->nome; ?></td>
+                <td>
+                    <?php echo $item->nome; ?>
+                    <?php if(isset($item->conteudo) && trim((string)$item->conteudo)!==''): ?>
+                        <br><small style="color: #666;">Inclui: <?php echo htmlspecialchars((string)$item->conteudo, ENT_QUOTES, 'UTF-8'); ?></small>
+                    <?php endif; ?>
+                </td>
                 <td><?php echo $item->descricao; ?></td>
                 <td class="text-right"><?php echo dinheiro($item->valor); ?></td>
                 <td class="text-right"><?php echo dinheiro($franquia); ?></td>
