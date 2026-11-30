@@ -20,6 +20,23 @@
     </tbody>
 </table>
 
+<table class="table-fatura-header" style="margin-top: 8px;">
+    <thead>
+        <tr>
+            <th style="text-align: left">Mensalidade</th>
+            <th>Franquia de consumo</th>
+            <th style="text-align: right">Crédito aplicado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><?php echo dinheiro($fatura->mensalidade); ?></td>
+            <td style="text-align: center;"><?php echo dinheiro($fatura->franquia); ?></td>
+            <td style="text-align: right;"><?php echo dinheiro($fatura->credito); ?></td>
+        </tr>
+    </tbody>
+</table>
+
 <!--h5 style="margin-top: 20px;font-family: Verdana,sans-serif;">Detalhamento de Fatura : <span style="font-weight: 100;"><?php echo $fatura->nome; ?></span></h5-->
 
 <h5 style="margin: 18px 0 6px; font-family: Verdana,sans-serif;">Resumo de consumo</h5>
