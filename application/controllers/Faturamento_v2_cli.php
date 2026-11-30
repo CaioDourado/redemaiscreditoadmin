@@ -76,7 +76,7 @@ class Faturamento_v2_cli extends CI_Controller{
             $detalhes = $this->produto_permite_agregados($lancamento)
                 ? $this->formatar_detalhes_compostos(isset($lancamento->detalhes) ? $lancamento->detalhes : '')
                 : array();
-            $nome = $lancamento->nome;
+            $nome = $this->nome_comercial($lancamento);
             if(!empty($detalhes)){
                 $nome .= ' (+ '.implode(' + ', $detalhes).')';
             }
@@ -175,7 +175,7 @@ class Faturamento_v2_cli extends CI_Controller{
             $detalhes = $this->produto_permite_agregados($lancamento)
                 ? $this->formatar_detalhes_compostos(isset($lancamento->detalhes) ? $lancamento->detalhes : '')
                 : array();
-            $nome = $lancamento->nome;
+            $nome = $this->nome_comercial($lancamento);
             if(!empty($detalhes)){
                 $nome .= ' (+ '.implode(' + ', $detalhes).')';
             }
@@ -342,6 +342,43 @@ class Faturamento_v2_cli extends CI_Controller{
             'creditopefin+creditovarejo',
             'creditopefinpj+creditovarejopj'
         ), true);
+    }
+
+    /**
+     * Os nomes gravados nos históricos podem ser técnicos ou legados. A fatura
+     * deve usar a mesma nomenclatura que o cliente vê ao selecionar a consulta.
+     */
+    private function nome_comercial($lancamento){
+        $nomes = array(
+            'creditoccf' => '+ Crédito Cheque Analítica PF',
+            'creditovarejo' => '+ Crédito Varejo PF',
+            'creditopefin' => '+ Crédito Pefin PF',
+            'creditopefinvarejo' => '+ Crédito Pefin + Varejo PF',
+            'creditopefin+creditovarejo' => '+ Crédito Pefin + Varejo PF',
+            'creditoscorepluspf' => '+ Crédito Score Plus PF',
+            'creditoscorecompletopf' => '+ Crédito CPF Total',
+            'creditorelatopf' => '+ Crédito Relato PF',
+            'creditobrpf' => '+ Crédito BR PF',
+            'creditoprocessospf' => '+ Crédito Processos PF',
+            'creditoscrpf' => '+ Crédito SCR PF',
+            'creditoccfpj' => '+ Crédito Cheque Analítica PJ',
+            'creditovarejopj' => '+ Crédito Varejo PJ',
+            'creditopefinpj' => '+ Crédito Pefin PJ',
+            'creditopefinvarejopj' => '+ Crédito Pefin + Varejo PJ',
+            'creditopefinpj+creditovarejopj' => '+ Crédito Pefin + Varejo PJ',
+            'creditoscorepluspj' => '+ Crédito Score Plus PJ',
+            'creditoscorecompletopj' => '+ Crédito CNPJ Total',
+            'creditorelatopj' => '+ Crédito Relato PJ',
+            'creditobrpj' => '+ Crédito BR PJ',
+            'creditoprocessospj' => '+ Crédito Processos PJ',
+            'creditoscrpj' => '+ Crédito SCR PJ',
+            'cadastrocpf' => '+ Crédito Localiza CPF/CNPJ por Nome',
+            'cadastroendereco' => '+ Crédito Localiza Endereço por CPF',
+            'cadastroenderecopj' => '+ Crédito Localiza Endereço por CNPJ',
+            'veicular' => '+ Crédito Veicular'
+        );
+
+        return isset($nomes[$lancamento->codigo]) ? $nomes[$lancamento->codigo] : $lancamento->nome;
     }
 
     private function saida($dados){
