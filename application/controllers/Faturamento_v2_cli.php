@@ -349,6 +349,10 @@ class Faturamento_v2_cli extends CI_Controller{
      * deve usar a mesma nomenclatura que o cliente vê ao selecionar a consulta.
      */
     private function nome_comercial($lancamento){
+        if(strpos($lancamento->codigo, 'veicularcrvle')===0){
+            return '+ Crédito Emissão CRLV';
+        }
+
         $nomes = array(
             'creditoccf' => '+ Crédito Cheque Analítica PF',
             'creditovarejo' => '+ Crédito Varejo PF',
@@ -358,6 +362,7 @@ class Faturamento_v2_cli extends CI_Controller{
             'creditoscorepluspf' => '+ Crédito Score Plus PF',
             'creditoscorecompletopf' => '+ Crédito CPF Total',
             'creditorelatopf' => '+ Crédito Relato PF',
+            'creditolimitepf' => '+ Crédito Relato PF',
             'creditobrpf' => '+ Crédito BR PF',
             'creditoprocessospf' => '+ Crédito Processos PF',
             'creditoscrpf' => '+ Crédito SCR PF',
@@ -369,12 +374,21 @@ class Faturamento_v2_cli extends CI_Controller{
             'creditoscorepluspj' => '+ Crédito Score Plus PJ',
             'creditoscorecompletopj' => '+ Crédito CNPJ Total',
             'creditorelatopj' => '+ Crédito Relato PJ',
+            'creditolimitepj' => '+ Crédito Relato PJ',
             'creditobrpj' => '+ Crédito BR PJ',
             'creditoprocessospj' => '+ Crédito Processos PJ',
             'creditoscrpj' => '+ Crédito SCR PJ',
             'cadastrocpf' => '+ Crédito Localiza CPF/CNPJ por Nome',
             'cadastroendereco' => '+ Crédito Localiza Endereço por CPF',
             'cadastroenderecopj' => '+ Crédito Localiza Endereço por CNPJ',
+            'cadastrotelefone' => '+ Crédito Localizar por Telefone',
+            'cadastrocep' => '+ Crédito Localiza CEP',
+            'cadastroantecedentescriminais' => '+ Crédito Antecedentes Criminais',
+            'cadastrolocalizaveiculopf' => '+ Crédito Localiza Veículo PF',
+            'cadastrolocalizaveiculopj' => '+ Crédito Localiza Veículo PJ',
+            'creditoprotestopf' => '+ Crédito Protesto PF',
+            'creditoprotestopj' => '+ Crédito Protesto PJ',
+            'veicularproprietarios' => '+ Crédito Localiza Proprietários',
             'veicular' => '+ Crédito Veicular'
         );
 
